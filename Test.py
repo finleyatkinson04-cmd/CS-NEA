@@ -1,47 +1,49 @@
+
+
 import tkinter as tk
 from tkinter import ttk
 
+window = tk.Tk()
+window.title("User Input Window")
 
-def Planets():
-    window = tk.Tk()
-    window.title("Habitability Input Window")
+input_labels = ["Runner", "Course", "Start time", "Finish time"]
+for i, label in enumerate(input_labels):
+    ttk.Label(window, text=label).grid(row=0, column=i, padx=10, pady=5, sticky='s')
 
-    input_labels = ["Planet Pos from star", "Distance from star", "Luminosity of star", "Planet Mass"]
-    for i, label in enumerate(input_labels):
-        ttk.Label(window, text=label).grid(row=0, column=i, padx=10, pady=5, sticky='s')
+entries = {'runner': [], 'course': [], 'start_time': [], 'finish_time': []}
 
-    entries = {'Planet Pos from star': [], 'Distance from star': [], 'Luminosity of star': [], 'Planet Mass': []}
+def get_user_input():
+    for row in range(len(entries['runner'])):
+        runner = entries['runner'][row].get()
+        course = entries['course'][row].get()
+        start_time = entries['start_time'][row].get()
+        finish_time = entries['finish_time'][row].get()
+        print(f"{runner}, {course}, {start_time}, {finish_time}")
 
-    def get_user_input():
-        for row in range(len(entries['Planet Pos from star'])):
-            PPosFStar = entries['Planet Pos from star'][row].get()
-            DFStar = entries['Distance from star'][row].get()
-            LOStar = entries['Luminosity of star'][row].get()
-            PMass = entries['Planet Mass'][row].get()
-            print(f"{PPosFStar}, {DFStar}, {LOStar}, {PMass}")
+for row in range(1, 10):
+    runner_var = tk.StringVar()
+    runner_entry = ttk.Entry(window, textvariable=runner_var)
+    runner_entry.grid(row=row, column=0, padx=10, pady=5)
+    entries['runner'].append(runner_var)
 
-    for row in range(1, 10):
-        PPosFStar_var = tk.StringVar()
-        PPosFStar_entry = ttk.Entry(window, textvariable=PPosFStar_var)
-        PPosFStar_entry.grid(row=row, column=0, padx=10, pady=5)
-        entries['Planet Pos from star'].append(PPosFStar_var)
+    course_var = tk.StringVar()
+    course_entry = ttk.Entry(window, textvariable=course_var)
+    course_entry.grid(row=row, column=1, padx=10, pady=5)
+    entries['course'].append(course_var)
 
-        DFStar_var = tk.StringVar()
-        DFStar_entry = ttk.Entry(window, textvariable=DFStar_var)
-        DFStar_entry.grid(row=row, column=1, padx=10, pady=5)
-        entries['Distance from star'].append(DFStar_var)
+    start_time_var = tk.StringVar()
+    start_time_entry = ttk.Entry(window, textvariable=start_time_var)
+    start_time_entry.grid(row=row, column=2, padx=10, pady=5)
+    entries['start_time'].append(start_time_var)
 
-        LOStar_var = tk.StringVar()
-        LOStar_entry = ttk.Entry(window, textvariable=LOStar_var)
-        LOStar_entry.grid(row=row, column=2, padx=10, pady=5)
-        entries['Luminosity of star'].append(LOStar_var)
+    finish_time_var = tk.StringVar()
+    finish_time_entry = ttk.Entry(window, textvariable=finish_time_var)
+    finish_time_entry.grid(row=row, column=3, padx=10, pady=5)
+    entries['finish_time'].append(finish_time_var)
 
-        PMass_var = tk.StringVar()
-        PMass_entry = ttk.Entry(window, textvariable=PMass_var)
-        PMass_entry.grid(row=row, column=3, padx=10, pady=5)
-        entries['Planet Mass'].append(PMass_var)
+submit_button = tk.Button(window, text="Submit", command=get_user_input)
+submit_button.grid(row=14, column=0, columnspan=2, pady=10)
 
-    submit_button = tk.Button(window, text="Submit", command=get_user_input)
-    submit_button.grid(row=14, column=0, columnspan=2, pady=10)
+window.mainloop()
 
-    window.mainloop()
+
